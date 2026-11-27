@@ -67,6 +67,8 @@ For larger rollouts, a Microsoft 365 admin can package the skills as a plugin.
 - `pre-read.md`: one-page pre-read, including the day-before prompt
 - `assets/`: fictitious Contoso sample sales workbook and a matching, deliberately dated Q2 deck, as backup data
 
+The facilitator deck, [`docs/Copilot Cowork Executive Workshop - Facilitator Deck.pdf`](<docs/Copilot Cowork Executive Workshop - Facilitator Deck.pdf>), has 27 participant-session slides and a facilitator appendix covering how it runs, the timeline, cohorts and troubleshooting.
+
 See [`docs/sample-dashboard.html`](docs/sample-dashboard.html) for a sample host dashboard built from fictitious data.
 
 ## Repository layout
@@ -74,7 +76,7 @@ See [`docs/sample-dashboard.html`](docs/sample-dashboard.html) for a sample host
 ```
 .
 ├── README.md
-├── docs/sample-dashboard.html
+├── docs/                       sample-dashboard.html, facilitator deck (PDF)
 └── skills/
     ├── cowork-exec-primer/     SKILL.md, references/ (13 files), assets/ (2 sample files), scripts/
     ├── cowork-exec-profile/    SKILL.md, references/profile-template.md
