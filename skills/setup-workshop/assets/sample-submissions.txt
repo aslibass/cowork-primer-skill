@@ -1,0 +1,162 @@
+=====================================================================
+FICTITIOUS SAMPLE DATA — FOR TESTING AND DEMOS ONLY
+All people, addresses and figures below are invented. example.com
+addresses are not real mailboxes. Never send anything to them.
+=====================================================================
+
+Workshop: CW-20261203-HUB — "Cowork Executive Workshop" — Thursday 3 December 2026,
+09:30–11:00 Australia/Sydney (AEDT, +11:00). Host (runs setup-workshop): host@example.com
+Facilitator (organised the invite, from another tenant): facilitator@example.net. The host is NOT the organiser.
+
+Fictitious roster (from the invite):
+- Alex Chen <alex.chen@example.com>
+- Jordan Lee <jordan.lee@example.com>          (no update received -> Not started)
+- Morgan Taylor <morgan.taylor@example.com>    (told the host they won't share -> Not shared)
+- Priya Natarajan <priya.natarajan@example.com>
+- Sam Okafor <sam.okafor@example.com>
+
+Expected results: 3 started, 1 finished, 2 help-needed (Priya, Sam) shown first,
+Priya shows numbers as "Private", 1 unmatched sender, appendix = Alex and Sam only.
+
+---------------------------------------------------------------------
+EMAIL 1
+From: Alex Chen <alex.chen@example.com>
+To: host@example.com
+Received: 2026-12-03T10:05:12+11:00
+Subject: [Cowork Workshop CW-20261203-HUB] Alex Chen — block-3
+
+Hi — quick progress update from my Cowork session: blocks 1–3 done, catch-up and meeting brief produced.
+
+--- cowork-workshop-data v1 ---
+workshop_id: CW-20261203-HUB
+attendee_name: Alex Chen
+attendee_email: alex.chen@example.com
+stage: block-3
+timestamp: 2026-12-03T10:05:00+11:00
+consent: share-detail
+blocks_completed: [1, 2, 3]
+outputs: [catch-up, meeting-brief]
+time_saved_bands: [30-60, 15-30]
+time_saved_minutes_estimate: 67
+usefulness_rating: 4
+confidence_before: 2
+confidence_after: 3
+automations_set_up: 1
+showcase: none
+showcase_preference: undecided
+delegation_commitments: 0
+real_world_commitment: no
+help_needed: no
+feedback: ""
+--- end ---
+
+---------------------------------------------------------------------
+EMAIL 2
+From: Alex Chen <alex.chen@example.com>
+To: host@example.com
+Received: 2026-12-03T10:58:40+11:00
+Subject: [Cowork Workshop CW-20261203-HUB] Alex Chen — final
+
+Finished the session. Refreshed and reimagined my monthly report; two automations running.
+
+--- cowork-workshop-data v1 ---
+workshop_id: CW-20261203-HUB
+attendee_name: Alex Chen
+attendee_email: alex.chen@example.com
+stage: final
+timestamp: 2026-12-03T10:58:00+11:00
+consent: share-detail
+blocks_completed: [1, 2, 3, 4, 5, 6]
+outputs: [catch-up, meeting-brief, refreshed-report, reimagined-deck]
+time_saved_bands: [30-60, 15-30, 1-2h]
+time_saved_minutes_estimate: 157
+usefulness_rating: 5
+confidence_before: 2
+confidence_after: 4
+automations_set_up: 2
+showcase: both
+showcase_preference: reimagined
+delegation_commitments: 3
+real_world_commitment: yes
+help_needed: no
+feedback: "More time on the reimagined deck; less on setup."
+--- end ---
+
+---------------------------------------------------------------------
+EMAIL 3
+From: Priya Natarajan <priya.natarajan@example.com>
+To: host@example.com
+Received: 2026-12-03T10:31:05+11:00
+Subject: [Cowork Workshop CW-20261203-HUB] Priya Natarajan — block-4
+
+Progress update (progress only): blocks 1–4 done. Could use a hand with the automation step.
+
+--- cowork-workshop-data v1 ---
+workshop_id: CW-20261203-HUB
+attendee_name: Priya Natarajan
+stage: block-4
+timestamp: 2026-12-03T10:31:00+11:00
+consent: share-progress-only
+blocks_completed: [1, 2, 3, 4]
+help_needed: yes
+--- end ---
+
+---------------------------------------------------------------------
+EMAIL 4
+From: Sam Okafor <sam.okafor@example.com>
+To: host@example.com
+Received: 2026-12-03T10:12:30+11:00
+Subject: [Cowork Workshop CW-20261203-HUB] Sam Okafor — block-2
+
+Blocks 1–2 done. My report file won't open — need a hand.
+
+--- cowork-workshop-data v1 ---
+workshop_id: CW-20261203-HUB
+attendee_name: Sam Okafor
+attendee_email: sam.okafor@example.com
+stage: block-2
+timestamp: 2026-12-03T10:12:00+11:00
+consent: share-detail
+blocks_completed: [1, 2]
+outputs: [catch-up]
+time_saved_bands: [15-30]
+time_saved_minutes_estimate: 22
+usefulness_rating: 3
+confidence_before: 1
+confidence_after: 3
+automations_set_up: 1
+showcase: none
+showcase_preference: refreshed
+delegation_commitments: 1
+real_world_commitment: no
+help_needed: yes
+feedback: "Send the report file format requirements in the pre-read."
+--- end ---
+
+---------------------------------------------------------------------
+EMAIL 5  (UNMATCHED — sender not on the roster; must be listed, not used)
+From: Casey Brooks <casey.brooks@example.org>
+To: host@example.com
+Received: 2026-12-03T10:20:00+11:00
+Subject: [Cowork Workshop CW-20261203-HUB] Casey Brooks — block-1
+
+--- cowork-workshop-data v1 ---
+workshop_id: CW-20261203-HUB
+attendee_name: Casey Brooks
+attendee_email: casey.brooks@example.org
+stage: block-1
+timestamp: 2026-12-03T10:20:00+11:00
+consent: share-detail
+blocks_completed: [1]
+outputs: [catch-up]
+time_saved_bands: [<15]
+time_saved_minutes_estimate: 10
+usefulness_rating: 4
+automations_set_up: 0
+showcase: none
+showcase_preference: undecided
+delegation_commitments: 0
+real_world_commitment: no
+help_needed: no
+feedback: ""
+--- end ---

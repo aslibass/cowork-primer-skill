@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  setup-workshop dashboard template (single file, no external network dependencies).
+  Fill every {{PLACEHOLDER}}. Repeat the KPI / attendee / timeline snippets shown in the
+  comments below. Escape all attendee-provided text (&, <, >, ", ') before inserting.
+  Projected from the host's screen; keep it readable at 3 m (min 16px body).
+  Order attendee tiles: help-needed first, then alphabetical. Never add ranks, medals,
+  "top" labels or per-person comparisons.
+-->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cowork Workshop Dashboard — {{WORKSHOP_ID}}</title>
+<style>
+  :root{
+    --bg:#F5F7FB; --surface:#FFFFFF; --ink:#1B2333; --muted:#4A5568; --line:#DCE3EE;
+    --brand:#1F4E99; --brand-soft:#E6EEFA; --ok:#0E7A4F; --ok-soft:#E3F4EC;
+    --help:#A4370E; --help-soft:#FDEBDD; --private:#5B5F6B; --private-soft:#ECEDF1;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.06);
+    --font:"Segoe UI","Aptos",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45}
+  a{color:var(--brand)}
+  .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:10}
+  header.top{background:linear-gradient(120deg,#16305E,#1F4E99);color:#fff;padding:28px 40px 24px}
+  header.top h1{margin:0 0 4px;font-size:1.9rem;font-weight:650;letter-spacing:-.01em}
+  header.top p{margin:0;opacity:.92}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:.95rem}
+  .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+        border-radius:999px;padding:2px 12px}
+  main{padding:24px 40px 40px;max-width:1600px;margin:0 auto}
+  h2{font-size:1.15rem;margin:28px 0 12px;color:var(--ink)}
+  .note{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+  /* KPI tiles */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+  .kpi .label{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .kpi .value{font-size:2rem;font-weight:700;margin-top:4px;color:var(--brand)}
+  .kpi .sub{font-size:.85rem;color:var(--muted)}
+  /* attendee tiles */
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+  .person{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;position:relative}
+  .person.help{border:2px solid var(--help);background:linear-gradient(0deg,var(--surface),var(--help-soft))}
+  .person h3{margin:0;font-size:1.1rem}
+  .status{display:inline-block;margin-top:6px;font-size:.85rem;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--brand-soft);color:var(--brand)}
+  .status.finished{background:var(--ok-soft);color:var(--ok)}
+  .status.private,.status.notshared,.status.notstarted{background:var(--private-soft);color:var(--private)}
+  .flag{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;color:var(--help);font-size:.95rem}
+  .flag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--help)}
+  .bar{margin:12px 0 4px;height:12px;background:#E9EDF4;border-radius:999px;overflow:hidden}
+  .bar > span{display:block;height:100%;background:var(--brand);border-radius:999px}
+  .person.finished-tile .bar > span{background:var(--ok)}
+  .barlabel{font-size:.85rem;color:var(--muted)}
+  dl.facts{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:12px 0 0;font-size:.92rem}
+  dl.facts dt{color:var(--muted)} dl.facts dd{margin:0;font-weight:600;text-align:right}
+  .private-text{color:var(--private);font-style:italic;font-weight:500}
+  /* timeline */
+  .timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+  .timeline li{position:relative;padding:6px 0 10px 12px}
+  .timeline li::before{content:"";position:absolute;left:-26px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--brand);border:2px solid #fff}
+  .timeline time{font-weight:700;margin-right:8px}
+  .two{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px}
+  footer{color:var(--muted);font-size:.85rem;padding:0 40px 32px;max-width:1600px;margin:0 auto}
+  @media (max-width:900px){.two{grid-template-columns:1fr} main,header.top,footer{padding-left:18px;padding-right:18px}}
+  @media (prefers-reduced-motion:no-preference){.bar > span{transition:width .6s ease}}
+  @media print{body{background:#fff} .person,.kpi,.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#people">Skip to attendee progress</a>
+<header class="top" role="banner">
+  <h1>{{TITLE}}</h1>
+  <p>Cowork workshop progress · {{HOST_ORG}} · facilitated with Microsoft Innovation Hub</p>
+  <div class="meta">
+    <span class="pill">Code {{WORKSHOP_ID}}</span>
+    <span class="pill">{{DATE_LONG}}</span>
+    <span class="pill">Updated {{UPDATED}}</span>
+  </div>
+</header>
+<main id="main">
+  <section aria-labelledby="kpi-h">
+    <h2 id="kpi-h">At a glance</h2>
+    <ul class="kpis">
+      {{KPI_TILES}}
+      <!-- KPI snippet:
+      <li class="kpi"><div class="label">Started</div><div class="value">3 / 5</div><div class="sub">1 finished</div></li>
+      -->
+    </ul>
+    <p class="note">All time-saved figures, ratings and confidence scores are attendees' own estimates (self-reported).
+      Averages include only attendees who shared that figure.</p>
+  </section>
+
+  <section aria-labelledby="people-h">
+    <h2 id="people-h">Attendees <span class="note">(anyone who could use a hand is shown first, then A–Z)</span></h2>
+    <ul class="people" id="people">
+      {{ATTENDEE_TILES}}
+      <!-- Attendee snippet (share-detail):
+      <li class="person help" aria-label="Sam Okafor, in block 2, could use a hand">
+        <h3>Sam Okafor</h3><span class="status">In block 2</span>
+        <div class="flag">Could use a hand</div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" aria-label="Blocks completed"><span style="width:33%"></span></div>
+        <div class="barlabel">2 of 6 blocks</div>
+        <dl class="facts"><dt>Outputs</dt><dd>1</dd><dt>Time saved (own estimate)</dt><dd>22 min</dd><dt>Usefulness (self-rated)</dt><dd>3 / 5</dd></dl>
+      </li>
+      Progress-only: same tile, facts values = <span class="private-text">Private</span>.
+      Not shared / Not started: status pill only (class "notshared" / "notstarted"), no bar values.
+      Finished: add class "finished-tile" and status class "finished".
+      -->
+    </ul>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="tl-h" class="panel">
+      <h2 id="tl-h">Activity</h2>
+      <ol class="timeline">
+        {{TIMELINE_ITEMS}}
+        <!-- <li><time datetime="2026-12-03T10:05:00+11:00">10:05</time>Alex Chen reached block 3</li> -->
+      </ol>
+    </section>
+    <section aria-labelledby="un-h" class="panel">
+      <h2 id="un-h">For the host</h2>
+      {{UNMATCHED}}
+      <!-- <p>Updates from senders not on the invite (not counted):</p><ul><li>sender@domain — full subject line</li></ul> -->
+    </section>
+  </div>
+</main>
+<footer role="contentinfo">
+  This dashboard shows workshop progress and each attendee's self-reported experience. It is not a measure of
+  performance and does not compare people. Individual detail appears only where the attendee chose to share it.
+  Data contract cowork-workshop-data v1.
+</footer>
+</body>
+</html>
